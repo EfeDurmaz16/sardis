@@ -37,4 +37,5 @@ public SDK + adapter surface only.
 
 | Path | Why it exists | Required before stable |
 | --- | --- | --- |
+| `packages/sardis-testkit/` | Standalone offline financial regression tests. | Preserve the input schema and CLI exit codes. |
 | `packages/create-sardis-app/` | `create-sardis-app` scaffolder for bootstrapping a Sardis SDK project. | Keep the generated template building against the current SDK. |

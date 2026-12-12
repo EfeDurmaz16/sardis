@@ -11,6 +11,7 @@ repository and is not part of this OSS surface.
 
 | Gate | Workflow | Job | What it proves | Local command |
 | --- | --- | --- | --- | --- |
+| Financial regression | `.github/workflows/testkit.yml` | `Financial regression` | Run offline adapters with PostgreSQL and compare the candidate simulator against base fixtures. | `node scripts/ci/testkit-decisions.mjs` after building both packages |
 | Contributor surface | `.github/workflows/ci.yml` | `Contributor Gate` | OSS/private boundary, stale API paths, source-layout invariants, generated-artifact hygiene, public doc links, CI inventory, workflow secret scoping, workflow toolchain drift, package maturity, contribution map coverage, root-test backlog drift, and a small bootstrap smoke suite. | `pnpm run check:contributor` |
 | Python SDK client | `.github/workflows/ci.yml` | `Python Lint & Test` | Ruff lint over the repo and the public thin-client SDK test suite. | `pnpm run lint`; `uv run pytest packages/sardis/tests/ -q` |
 | TypeScript SDK and MCP | `.github/workflows/ci.yml` | `TypeScript SDK Build & Type Check` | Umbrella SDK build, SDK typecheck, SDK tests, and MCP server build. | `pnpm run build:ts-sdks`; `pnpm run test:ts-sdks`; `pnpm run build:mcp` |

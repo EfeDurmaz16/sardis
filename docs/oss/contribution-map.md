@@ -49,6 +49,7 @@ These packages are the stable OSS center of gravity.
 | Reference + verifiers | `packages/sardis-reference/` | Simulator/verifier fixtures, protocol payload alignment, credential-free examples | `pnpm --filter @sardis/reference test` |
 | Agent tools | `packages/sardis-agent-tools/` | Tool-definition fixes, SDK-surface alignment | `pnpm --filter @sardis/agent-tools test` |
 | Framework adapters | `packages/sardis-hermes/`, `packages/sardis-nemoclaw/`, `packages/sardis-openclaw/` | Adapter fixes against the published client, examples | package build/test for the touched adapter |
+| Testkit | `packages/sardis-testkit/` | Fault adapters, policy replay and ledger checks | `pnpm --filter @sardis/testkit build && pnpm --filter @sardis/testkit test` |
 | Project scaffolder | `packages/create-sardis-app/` | Template updates, generated-project build fixes | `pnpm --filter create-sardis-app build` |
 
 ## What Not To Put In Public PRs

@@ -1,0 +1,47 @@
+name: Sardis Testkit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    tags: ['testkit-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  financial-regression:
+    name: Financial regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@02f6c237bd2518259fed6c71566509edfb3f2b74
+        with:
+          run_install: false
+      - name: Install package development tools
+        run: pnpm --filter @sardis/testkit --filter @sardis/reference install --frozen-lockfile --ignore-scripts
+      - name: Build offline packages
+        run: pnpm --filter @sardis/testkit --filter @sardis/reference run build
+      - name: Run Testkit with a temporary PostgreSQL cluster
+        env:
+          SARDIS_TESTKIT_POSTGRES: '1'
+        run: |
+          pg_bin=$(pg_config --bindir)
+          export PATH="$pg_bin:$PATH"
+          pnpm --filter @sardis/testkit test
+      - name: Replay the base policy fixtures
+        env:
+          TESTKIT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci/testkit-decisions.mjs
+      - name: Report financial changes
+        uses: ./packages/sardis-testkit
+        with:
+          mode: diff
+          file: testkit-decisions.json

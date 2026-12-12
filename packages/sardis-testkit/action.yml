@@ -1,0 +1,17 @@
+name: Sardis financial checks
+description: Check offline payment evidence or spending decisions and report on the pull request.
+inputs:
+  mode:
+    description: One of audit, diff, reconcile, stripe or postgres
+    required: true
+  file:
+    description: JSON evidence file relative to the checked out workspace
+    required: true
+outputs:
+  errors:
+    description: Number of failed assertions
+  changes:
+    description: Number of informational findings
+runs:
+  using: node24
+  main: dist/action.js

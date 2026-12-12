@@ -1,0 +1,28 @@
+{
+  "name": "@sardis/testkit",
+  "version": "0.1.0",
+  "description": "Offline payment fault scenarios, financial assertions and spending policy regression checks",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EfeDurmaz16/sardis.git",
+    "directory": "packages/sardis-testkit"
+  },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "bin": { "sardis-testkit": "./dist/cli.js" },
+  "files": ["dist", "action.yml", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
+  }
+}
